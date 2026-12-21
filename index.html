@@ -22,6 +22,8 @@ img{display:block;width:100%}
 .page::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .pad{padding-left:22px;padding-right:22px}
 .h{margin:0;font-size:44px;line-height:1;letter-spacing:-.01em}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;font-size:11px;letter-spacing:.16em;text-align:center}
+.btn.dark{background:var(--ink);color:var(--paper)}.btn.wine{background:var(--wine);color:#FBF8F5}.btn.line{border:1px solid var(--ink);color:var(--ink)}
 .more{display:inline-flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid currentColor}
 .ico{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center}
 .sale{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:22px;scrollbar-width:none;margin:0 -22px;padding:0 22px}
@@ -82,10 +84,7 @@ setTimeout(function(){d.classList.add('out')},2000);setTimeout(function(){d.remo
 @keyframes settle{to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,14,.62),rgba(20,12,14,0) 52%)}
 .hero .t{position:absolute;left:22px;right:22px;bottom:30px;z-index:2;display:flex;flex-direction:column;gap:12px}
-@font-face{font-family:'Spec Script';src:url(fonts/gv-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+2116;font-display:swap}
-@font-face{font-family:'Spec Script';src:url(fonts/gv-lat.woff2) format('woff2');font-display:swap}
-.hero h1{margin:0 0 -6px;font-family:'Spec Script',cursive;font-weight:400;font-size:112px;line-height:1.05;letter-spacing:0;text-shadow:0 2px 24px rgba(20,12,14,.25)}
-.hero h1 .up{padding:0 .12em .08em 0}
+.hero h1{margin:0;font-size:82px;line-height:.95;letter-spacing:-.02em}
 .up{display:block;overflow:hidden}.up>span{display:block;animation:lift 1.4s .3s cubic-bezier(.2,.7,.2,1) both}
 @keyframes lift{from{transform:translateY(105%)}}
 </style>
@@ -93,27 +92,26 @@ setTimeout(function(){d.classList.add('out')},2000);setTimeout(function(){d.remo
 <div id="hwrap" style="position:absolute;inset:0;will-change:transform"><img id="heroimg" src="img/hero.jpg" alt="Свитер Невесомость из дропа «Вызов»"></div><div id="shade" aria-hidden="true" style="position:absolute;inset:0;background:#140C0E;opacity:0;z-index:1;pointer-events:none"></div>
 <div class="t">
 <span class="cap">Новый дроп</span>
-<h1 id="h1"><span class="up"><span>Вызов</span></span></h1>
-<p class="serif" style="margin:0;font-size:22px">Смелость быть собой</p>
-<div style="display:flex;gap:28px;margin-top:6px"><a href="#drops" class="more cap">Смотреть дроп <span aria-hidden="true">→</span></a><a href="#look" class="more cap" style="border-color:rgba(251,248,245,.45)">Образы</a></div>
+<h1 class="serif" id="h1"><span class="up"><span>Вызов</span></span></h1>
+<p class="serif" style="margin:0;font-size:23px;line-height:1.25;max-width:330px">Энергия и сексуальность с интеллектуальной подачей</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px"><a href="#drops" class="btn cap" style="background:#FBF8F5;color:var(--ink)">Смотреть дроп</a><a href="#look" class="btn cap" style="border:1px solid rgba(251,248,245,.6);color:#FBF8F5">Образы</a></div>
 </div>
 </section>
 
 <style>
-.bonus{margin:22px 22px 0;padding:20px 20px 20px 22px;background:var(--ink);color:#FBF8F5;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;position:relative;overflow:hidden}
+.bonus{margin:22px 22px 0;padding:22px;background:var(--wine);color:#FBF8F5;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;position:relative;overflow:hidden}
 .bonus::before{content:"";position:absolute;right:-60px;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(226,160,176,.35),rgba(226,160,176,0) 70%)}
-.bonus b{display:block;font-family:'Spec Script',cursive;font-weight:400;font-size:44px;line-height:1;color:#F1C9D3}
-.bonus p{margin:6px 0 0;font-size:14px;line-height:1.4;color:#D9CDCA}
-.bonus a{position:relative;z-index:1;min-height:44px;display:flex;align-items:center;padding:0 16px;background:#FBF8F5;color:var(--ink);font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.bonus b{display:block;font-family:'Prata',serif;font-weight:400;font-size:30px;line-height:1.05;color:#FBF8F5}
+.bonus p{margin:8px 0 0;font-size:14px;line-height:1.4;color:#EBD3D9}
+.bonus a{position:relative;z-index:1;min-height:46px;display:flex;align-items:center;justify-content:center;padding:0 16px;background:#FBF8F5;color:var(--wine);font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 </style>
 <div class="bonus rv">
 <div style="position:relative;z-index:1"><b>1000 бонусов</b><p>на первый заказ за регистрацию на сайте</p></div>
-<a href="#">Получить</a>
+<a href="#">Зарегистрироваться</a>
 </div>
 
-<section class="pad" style="padding-top:56px;padding-bottom:8px;text-align:center">
-<p class="serif rv" style="margin:0 auto;max-width:400px;font-size:27px;line-height:1.25">Энергия и сексуальность с интеллектуальной подачей</p>
-<p class="rv" style="margin:16px auto 0;max-width:360px;color:var(--muted);font-size:16px">Одежда как внутреннее состояние уверенной, желанной и ценной женщины.</p>
+<section class="pad" style="padding-top:40px;padding-bottom:8px;text-align:center">
+<p class="serif rv" style="margin:0 auto;max-width:360px;font-size:21px;line-height:1.35">Одежда как внутреннее состояние уверенной, желанной и ценной женщины.</p>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px;border-top:1px solid var(--line);text-align:left">
 <div style="padding:18px 14px 18px 0;border-bottom:1px solid var(--line);border-right:1px solid var(--line)"><div class="serif" style="font-size:24px;line-height:1.1">7 лет</div><div style="font-size:14px;color:var(--muted);margin-top:6px">тысячи женщин выбрали Specifica</div></div>
 <div style="padding:18px 0 18px 14px;border-bottom:1px solid var(--line)"><div class="serif" style="font-size:24px;line-height:1.1">Примерка</div><div style="font-size:14px;color:var(--muted);margin-top:6px">при доставке в 4 городах</div></div>
@@ -175,7 +173,7 @@ setTimeout(function(){d.classList.add('out')},2000);setTimeout(function(){d.remo
 <a href="#" class="p" data-n="Брюки Классика жанра" data-p="17 100 ₽" data-s="40,42,44,46,48" data-i="img/n_bryuki.jpg"><div class="gal"><img src="img/n_bryuki.jpg" alt="Брюки Классика жанра" loading="lazy"></div><div class="nm"><span class="cap">Брюки Классика жанра</span></div><span style="font-size:15px;margin-top:-6px">17 100 ₽</span></a>
 <a href="#" class="p" data-n="Футболка Всегда в прайме" data-p="7 900 ₽" data-s="40–42,44–46" data-i="img/n_futb.jpg"><div class="gal"><img src="img/n_futb.jpg" alt="Футболка Всегда в прайме" loading="lazy"></div><div class="nm"><span class="cap">Футболка Всегда в прайме</span></div><span style="font-size:15px;margin-top:-6px">7 900 ₽</span></a>
 </div>
-<div style="text-align:center;margin-top:36px"><a href="#" class="more cap">Все новинки <span aria-hidden="true">→</span></a></div>
+<a href="#" class="btn dark cap" style="margin-top:32px">Все новинки</a>
 </section>
 
 
@@ -229,6 +227,7 @@ setTimeout(function(){d.classList.add('out')},2000);setTimeout(function(){d.remo
 <a href="#" data-n="Брюки Монблан" data-p="20 000 ₽" data-s="40,42,44,46" data-i="img/b_monblan.jpg"><img src="img/b_monblan.jpg" alt="Брюки Монблан" loading="lazy"><span class="cap">Брюки Монблан</span><span style="font-size:15px">20 000 ₽</span></a>
 <a href="#" data-n="Боди на кошачьем" data-p="10 600 ₽" data-s="40,42,44,46,48" data-i="img/b_bodi.jpg"><img src="img/b_bodi.jpg" alt="Боди на кошачьем" loading="lazy"><span class="cap">Боди на кошачьем</span><span style="font-size:15px">10 600 ₽</span></a>
 </div>
+<a href="#" class="btn line cap" style="margin-top:28px">Все бестселлеры</a>
 </section>
 <style>
 .cl a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -255,6 +254,7 @@ setTimeout(function(){d.classList.add('out')},2000);setTimeout(function(){d.remo
 <a href="#"><span class="serif">Аксессуары</span><img src="img/c_acc.jpg" alt="" loading="lazy"></a>
 <a href="#"><span class="serif">Подарки</span><img src="img/c_gifts.jpg" alt="" loading="lazy" style="object-position:50% 80%"></a>
 </div>
+<a href="#" class="btn line cap" style="margin-top:28px">Весь каталог</a>
 </section>
 
 
@@ -266,6 +266,7 @@ setTimeout(function(){d.classList.add('out')},2000);setTimeout(function(){d.remo
 <a href="#"><img src="img/s_lady.jpg" alt="Юбка Леди" loading="lazy"><span class="cap">Юбка Леди</span><span style="font-size:15px"><s style="color:var(--muted);margin-right:8px">8 900 ₽</s><span style="color:var(--wine)">5 200 ₽</span></span></a>
 <a href="#"><img src="img/s_self.jpg" alt="Юбка Селф мейд" loading="lazy"><span class="cap">Юбка Селф мейд</span><span style="font-size:15px"><s style="color:var(--muted);margin-right:8px">11 700 ₽</s><span style="color:var(--wine)">4 000 ₽</span></span></a>
 </div>
+<a href="#" class="btn wine cap" style="margin-top:28px">Смотреть все скидки</a>
 </section>
 
 <section style="margin-top:96px;position:relative;overflow:hidden;text-align:center" class="pad">
@@ -274,7 +275,7 @@ setTimeout(function(){d.classList.add('out')},2000);setTimeout(function(){d.remo
 <img src="img/logo-burgundy.png" alt="Specifica" style="height:54px;width:auto;margin:0 auto">
 <p class="serif rv" style="margin:26px auto 0;max-width:420px;font-size:32px;line-height:1.15">Не просто одежда, а&nbsp;внутреннее состояние</p>
 <p class="rv" style="margin:18px auto 0;max-width:380px;color:var(--muted);font-size:16px">Уверенной, желанной и ценной женщины. За 7 лет Specifica стала для тысяч женщин не просто брендом одежды, а другом и вдохновителем.</p>
-<a href="#" class="more cap" style="margin-top:22px">История бренда <span aria-hidden="true">→</span></a>
+<a href="#" class="btn line cap" style="margin-top:26px;display:inline-flex">История бренда</a>
 </div>
 </section>
 
@@ -286,6 +287,7 @@ setTimeout(function(){d.classList.add('out')},2000);setTimeout(function(){d.remo
 <div><span class="serif" style="font-size:21px">Челябинск</span><span style="color:var(--muted);font-size:15px">ул. Елькина, 87</span></div>
 <div><span class="serif" style="font-size:21px">Краснодар</span><span style="color:var(--muted);font-size:15px">ул. Красная, 176с2</span></div>
 </div>
+<a href="#" class="btn dark cap" style="margin-top:28px">Записаться на примерку</a>
 </section>
 
 <footer style="margin-top:84px;background:var(--ink);color:#D9CDCA;padding:44px 22px 130px">
@@ -318,8 +320,8 @@ setTimeout(function(){d.classList.add('out')},2000);setTimeout(function(){d.remo
 .add{width:100%;min-height:54px;margin-top:20px;background:var(--wine);color:#FBF8F5}
 .add:disabled{opacity:.5}
 .media{position:relative;overflow:hidden}
-.plus{position:absolute;right:10px;bottom:10px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(247,243,239,.9);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:transform .35s}
-.media.open .plus{transform:rotate(45deg);bottom:calc(100% - 46px)}
+.plus{position:absolute;right:10px;bottom:10px;z-index:3;width:42px;height:42px;border-radius:50%;background:rgba(247,243,239,.92);color:var(--ink);box-shadow:0 2px 10px rgba(20,12,14,.12);display:flex;align-items:center;justify-content:center;transition:transform .35s}
+.media.open .plus{bottom:calc(100% - 52px)}.plus.done{background:var(--wine);color:#fff}
 .szbar{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(247,243,239,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:12px 12px 14px;transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .media.open .szbar{transform:none}
 .szbar .cap{display:block;color:var(--muted);margin-bottom:8px;font-size:10px}
@@ -364,17 +366,19 @@ document.addEventListener('click',()=>{tip.classList.remove('on');cur=null});
 const h1=document.getElementById('h1'),hw=document.getElementById('hwrap'),shade=document.getElementById('shade');
 if(!rm){let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=scrollY;if(y<1000){const p=Math.min(y/520,1);h1.style.transform='translateY('+(-p*46)+'px) scale('+(1-p*.16)+')';h1.style.opacity=1-p*.85;h1.style.transformOrigin='left bottom';hw.style.transform='translateY('+(y*.25)+'px)';shade.style.opacity=p*.45;}tk=false;})},{passive:true});}
 const badge=document.getElementById('badge');let cnt=0;
-document.querySelectorAll('a[data-s]:not([data-s=""])').forEach(a=>{
- const sz=a.dataset.s.split(',');let m=a.querySelector('div[style*="position:relative"]')||a.querySelector('.gal');
+document.querySelectorAll('a[data-s]').forEach(a=>{
+ const sz=a.dataset.s.split(',').filter(Boolean);let m=a.querySelector('div[style*="position:relative"]')||a.querySelector('.gal');
  if(!m){const im=a.querySelector('img');m=document.createElement('div');im.replaceWith(m);m.appendChild(im);}
  m.classList.add('media');
- const pl=document.createElement('button');pl.className='plus';pl.type='button';pl.setAttribute('aria-label','Выбрать размер: '+a.dataset.n);pl.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
- const bar=document.createElement('div');bar.className='szbar';bar.innerHTML='<span class="cap">Размер</span><div>'+sz.map(v=>'<button type="button">'+v+'</button>').join('')+'</div>';
+ const pl=document.createElement('button');pl.className='plus';pl.type='button';pl.setAttribute('aria-label','В корзину: '+a.dataset.n);pl.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>';
+ const bar=document.createElement('div');bar.className='szbar';bar.innerHTML='<span class="cap">Выберите размер — и вещь в корзине</span><div>'+sz.map(v=>'<button type="button">'+v+'</button>').join('')+'</div>';
  m.append(pl,bar);
  const stop=e=>{e.preventDefault();e.stopPropagation()};
- pl.addEventListener('click',e=>{stop(e);const o=m.classList.toggle('open');document.querySelectorAll('.media.open').forEach(x=>{if(x!==m)x.classList.remove('open')});pl.setAttribute('aria-expanded',o)});
+ const added=()=>{cnt++;badge.textContent=cnt;badge.style.display='block';badge.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:400});pl.classList.add('done');pl.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';setTimeout(()=>{pl.classList.remove('done');pl.innerHTML=ic},1600)};
+ const ic=pl.innerHTML;
+ pl.addEventListener('click',e=>{stop(e);if(!sz.length){openQV(a);return}if(sz.length===1){added();return}const o=m.classList.toggle('open');document.querySelectorAll('.media.open').forEach(x=>{if(x!==m)x.classList.remove('open')});pl.setAttribute('aria-expanded',o)});
  bar.addEventListener('click',stop);
- bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',e=>{stop(e);b.classList.add('ok');bar.querySelector('.cap').textContent='Добавлено в корзину';cnt++;badge.textContent=cnt;badge.style.display='block';setTimeout(()=>{m.classList.remove('open');b.classList.remove('ok');bar.querySelector('.cap').textContent='Размер'},1300)}));
+ bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',e=>{stop(e);b.classList.add('ok');m.classList.remove('open');added();setTimeout(()=>b.classList.remove('ok'),600)}));
 });
 const qv=document.getElementById('qv'),qs=document.getElementById('qvs'),qa=document.getElementById('qva');let last=null;
 function openQV(a){last=a;document.getElementById('qvi').src=a.dataset.i;document.getElementById('qvn').textContent=a.dataset.n;document.getElementById('qvp').textContent=a.dataset.p;

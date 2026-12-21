@@ -62,8 +62,8 @@ setTimeout(function(){d.classList.add('out')},2000);setTimeout(function(){d.remo
 .cats .s{color:var(--wine)}
 </style>
 <div class="ticker cap" aria-hidden="true"><div>
-<span>Доставка с примеркой — Москва, Санкт-Петербург, Екатеринбург, Тюмень</span><span>Новый дроп «Вызов»</span><span>До 1000 бонусов на первый заказ</span>
-<span>Доставка с примеркой — Москва, Санкт-Петербург, Екатеринбург, Тюмень</span><span>Новый дроп «Вызов»</span><span>До 1000 бонусов на первый заказ</span>
+<span>Доставка с примеркой — Москва, Санкт-Петербург, Екатеринбург, Тюмень</span><span>Новый дроп «Вызов»</span><span>1000 бонусов на первый заказ за регистрацию</span>
+<span>Доставка с примеркой — Москва, Санкт-Петербург, Екатеринбург, Тюмень</span><span>Новый дроп «Вызов»</span><span>1000 бонусов на первый заказ за регистрацию</span>
 </div></div>
 <header class="hdr" id="hdr">
 <div class="bar">
@@ -82,7 +82,10 @@ setTimeout(function(){d.classList.add('out')},2000);setTimeout(function(){d.remo
 @keyframes settle{to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,14,.62),rgba(20,12,14,0) 52%)}
 .hero .t{position:absolute;left:22px;right:22px;bottom:30px;z-index:2;display:flex;flex-direction:column;gap:12px}
-.hero h1{margin:0;font-size:82px;line-height:.95;letter-spacing:-.02em}
+@font-face{font-family:'Spec Script';src:url(fonts/gv-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:'Spec Script';src:url(fonts/gv-lat.woff2) format('woff2');font-display:swap}
+.hero h1{margin:0 0 -6px;font-family:'Spec Script',cursive;font-weight:400;font-size:112px;line-height:1.05;letter-spacing:0;text-shadow:0 2px 24px rgba(20,12,14,.25)}
+.hero h1 .up{padding:0 .12em .08em 0}
 .up{display:block;overflow:hidden}.up>span{display:block;animation:lift 1.4s .3s cubic-bezier(.2,.7,.2,1) both}
 @keyframes lift{from{transform:translateY(105%)}}
 </style>
@@ -90,11 +93,23 @@ setTimeout(function(){d.classList.add('out')},2000);setTimeout(function(){d.remo
 <div id="hwrap" style="position:absolute;inset:0;will-change:transform"><img id="heroimg" src="img/hero.jpg" alt="Свитер Невесомость из дропа «Вызов»"></div><div id="shade" aria-hidden="true" style="position:absolute;inset:0;background:#140C0E;opacity:0;z-index:1;pointer-events:none"></div>
 <div class="t">
 <span class="cap">Новый дроп</span>
-<h1 class="serif" id="h1"><span class="up"><span>Вызов</span></span></h1>
+<h1 id="h1"><span class="up"><span>Вызов</span></span></h1>
 <p class="serif" style="margin:0;font-size:22px">Смелость быть собой</p>
 <div style="display:flex;gap:28px;margin-top:6px"><a href="#drops" class="more cap">Смотреть дроп <span aria-hidden="true">→</span></a><a href="#look" class="more cap" style="border-color:rgba(251,248,245,.45)">Образы</a></div>
 </div>
 </section>
+
+<style>
+.bonus{margin:22px 22px 0;padding:20px 20px 20px 22px;background:var(--ink);color:#FBF8F5;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;position:relative;overflow:hidden}
+.bonus::before{content:"";position:absolute;right:-60px;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(226,160,176,.35),rgba(226,160,176,0) 70%)}
+.bonus b{display:block;font-family:'Spec Script',cursive;font-weight:400;font-size:44px;line-height:1;color:#F1C9D3}
+.bonus p{margin:6px 0 0;font-size:14px;line-height:1.4;color:#D9CDCA}
+.bonus a{position:relative;z-index:1;min-height:44px;display:flex;align-items:center;padding:0 16px;background:#FBF8F5;color:var(--ink);font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+</style>
+<div class="bonus rv">
+<div style="position:relative;z-index:1"><b>1000 бонусов</b><p>на первый заказ за регистрацию на сайте</p></div>
+<a href="#">Получить</a>
+</div>
 
 <section class="pad" style="padding-top:56px;padding-bottom:8px;text-align:center">
 <p class="serif rv" style="margin:0 auto;max-width:400px;font-size:27px;line-height:1.25">Энергия и сексуальность с интеллектуальной подачей</p>
@@ -302,6 +317,15 @@ setTimeout(function(){d.classList.add('out')},2000);setTimeout(function(){d.remo
 .sz button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .add{width:100%;min-height:54px;margin-top:20px;background:var(--wine);color:#FBF8F5}
 .add:disabled{opacity:.5}
+.media{position:relative;overflow:hidden}
+.plus{position:absolute;right:10px;bottom:10px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(247,243,239,.9);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:transform .35s}
+.media.open .plus{transform:rotate(45deg);bottom:calc(100% - 46px)}
+.szbar{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(247,243,239,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:12px 12px 14px;transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.media.open .szbar{transform:none}
+.szbar .cap{display:block;color:var(--muted);margin-bottom:8px;font-size:10px}
+.szbar div{display:flex;flex-wrap:wrap;gap:6px}
+.szbar button{min-width:44px;min-height:40px;padding:0 8px;border:1px solid var(--line);font-size:13px;color:var(--ink);background:transparent}
+.szbar button.ok{background:var(--ink);color:var(--paper)}
 </style>
 <nav class="tb" aria-label="Навигация">
 <button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg>Каталог</button>
@@ -339,7 +363,20 @@ document.addEventListener('click',()=>{tip.classList.remove('on');cur=null});
 
 const h1=document.getElementById('h1'),hw=document.getElementById('hwrap'),shade=document.getElementById('shade');
 if(!rm){let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=scrollY;if(y<1000){const p=Math.min(y/520,1);h1.style.transform='translateY('+(-p*46)+'px) scale('+(1-p*.16)+')';h1.style.opacity=1-p*.85;h1.style.transformOrigin='left bottom';hw.style.transform='translateY('+(y*.25)+'px)';shade.style.opacity=p*.45;}tk=false;})},{passive:true});}
-const qv=document.getElementById('qv'),qs=document.getElementById('qvs'),qa=document.getElementById('qva'),badge=document.getElementById('badge');let last=null,cnt=0;
+const badge=document.getElementById('badge');let cnt=0;
+document.querySelectorAll('a[data-s]:not([data-s=""])').forEach(a=>{
+ const sz=a.dataset.s.split(',');let m=a.querySelector('div[style*="position:relative"]')||a.querySelector('.gal');
+ if(!m){const im=a.querySelector('img');m=document.createElement('div');im.replaceWith(m);m.appendChild(im);}
+ m.classList.add('media');
+ const pl=document.createElement('button');pl.className='plus';pl.type='button';pl.setAttribute('aria-label','Выбрать размер: '+a.dataset.n);pl.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+ const bar=document.createElement('div');bar.className='szbar';bar.innerHTML='<span class="cap">Размер</span><div>'+sz.map(v=>'<button type="button">'+v+'</button>').join('')+'</div>';
+ m.append(pl,bar);
+ const stop=e=>{e.preventDefault();e.stopPropagation()};
+ pl.addEventListener('click',e=>{stop(e);const o=m.classList.toggle('open');document.querySelectorAll('.media.open').forEach(x=>{if(x!==m)x.classList.remove('open')});pl.setAttribute('aria-expanded',o)});
+ bar.addEventListener('click',stop);
+ bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',e=>{stop(e);b.classList.add('ok');bar.querySelector('.cap').textContent='Добавлено в корзину';cnt++;badge.textContent=cnt;badge.style.display='block';setTimeout(()=>{m.classList.remove('open');b.classList.remove('ok');bar.querySelector('.cap').textContent='Размер'},1300)}));
+});
+const qv=document.getElementById('qv'),qs=document.getElementById('qvs'),qa=document.getElementById('qva');let last=null;
 function openQV(a){last=a;document.getElementById('qvi').src=a.dataset.i;document.getElementById('qvn').textContent=a.dataset.n;document.getElementById('qvp').textContent=a.dataset.p;
 qs.innerHTML='';const sz=(a.dataset.s||'').split(',').filter(Boolean);document.getElementById('qvl').textContent=sz.length?'Размер':'Размеры на странице товара';
 sz.forEach(v=>{const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',sz.length===1);b.addEventListener('click',()=>{qs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));qa.disabled=false;qa.textContent='В корзину'});qs.appendChild(b)});
